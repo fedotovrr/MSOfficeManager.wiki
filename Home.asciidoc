@@ -1,3 +1,7 @@
+# Link
+
+https://www.nuget.org/packages/MSOfficeManager/[NuGet]
+
 # What is it for
 
 You have a lot of templates and you would not want to write monotonous code every time to work with each of them.
@@ -6,16 +10,19 @@ You have a lot of templates and you would not want to write monotonous code ever
 
 There are currently two types of templates: "TemplateTable" for filling tables and "TemplateTextShape" for filling Shape text.
 
-# Fill
+## Fill
 
-Template
+Fill table and Text Shape
+
+### Template
 
 image::https://static.wixstatic.com/media/b1e73a_ab53da86d2ff4ebda50d46fd32d0bdd8~mv2.png[Template]
 
-Result
+### Result
 
 image::https://static.wixstatic.com/media/b1e73a_50ef072435d34c9c8cad08ed51017165~mv2.png[Result]
 
+### Code
 [source,C#]
 ----
 using MSOfficeManager.OpenXml;
@@ -83,7 +90,12 @@ namespace Console
 }
 ----
 
-# Get
+## Get
+
+It also works in the opposite direction.
+
+### Code
+
 [source,C#]
 ----
 using MSOfficeManager.OpenXml;
@@ -129,3 +141,13 @@ namespace Console
     }
 }
 ----
+
+# Other functional
+
+* An attempt to implement process control of an application when the user is working in parallel with other documents
+* Convert to PDF using API
+* Simplified creation tables in document
+* Fill all Table with equal size in Word document
+* Get Headings from Word document
+
+
