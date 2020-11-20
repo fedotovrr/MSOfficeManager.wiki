@@ -6,6 +6,14 @@ https://www.nuget.org/packages/MSOfficeManager/[NuGet]
 
 You have a lot of templates and you would not want to write monotonous code every time to work with each of them.
 
+# Other functional
+
+* An attempt to implement process control of an application when the user is working in parallel with other documents
+* Convert to PDF using API
+* Simplified creation tables in document
+* Fill all Table with equal size in Word document
+* Get Headings from Word document
+
 # How it work
 
 There are currently two types of templates: "TemplateTable" for filling tables and "TemplateTextShape" for filling Shape text.
@@ -141,13 +149,3 @@ namespace Console
     }
 }
 ----
-
-# Other functional
-
-* An attempt to implement process control of an application when the user is working in parallel with other documents
-* Convert to PDF using API
-* Simplified creation tables in document
-* Fill all Table with equal size in Word document
-* Get Headings from Word document
-
-
