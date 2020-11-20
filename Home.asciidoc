@@ -1,0 +1,131 @@
+# What is it for
+
+You have a lot of templates and you would not want to write monotonous code every time to work with each of them.
+
+# How it work
+
+There are currently two types of templates: "TemplateTable" for filling tables and "TemplateTextShape" for filling Shape text.
+
+# Fill
+
+Template
+
+image::https://static.wixstatic.com/media/b1e73a_ab53da86d2ff4ebda50d46fd32d0bdd8~mv2.png[Template]
+
+Result
+
+image::https://static.wixstatic.com/media/b1e73a_50ef072435d34c9c8cad08ed51017165~mv2.png[Result]
+
+[source,C#]
+----
+using MSOfficeManager.OpenXml;
+using MSOfficeManager.Templates;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Console
+{
+    public static class Example
+    {
+        public static void FillWord()
+        {
+            //Define data template
+            TemplateData td = new TemplateData
+            {
+                //Table templates, which will be used to search for tables and fill them in
+                Tables = new Table[] { new Table() },
+                //Text Shape templates, which will be used to search for Shapes and fill them in
+                TextShapes = new TemplateTextShape[] {
+                    //The first argument is the text that will be assigned to the Shape content if Shape identified by a function
+                    //The second argument is a function that is passed the text of the Shape, and you return a true value if you need to fill this Shape.
+                    new TemplateTextShape(DateTime.Now.ToString("MM.yy"), (v) => { return v == "date" ? true : false; }),
+                    //Or last argument is a function that is passed the text of the Shape Name, and you return a true value if you need to fill this Shape.
+                    //You can also use both functions
+                    new TemplateTextShape(DateTime.Now.ToString("MM.yy"), null, (v) => { return v == "date" ? true : false; }),
+                },
+            };
+            WordManager.FillByTemplate(@"C:\File.docx", td);
+        }
+
+
+        public class Table : TemplateTable
+        {
+            public Table()
+            {
+                //Table row from which filling begins
+                StartRow = 2;
+                
+                //The document will be searched for a table by the specified parameters header of the table
+                Header = new HeaderCell[] {
+                    //The first argument is true if the column must be present
+                    //The second argument is a function that is passed the column header text and you return a true value if it need you to identify.
+                    //The table is considered found if all required columns were identified by your functions
+                    new HeaderCell(false, (v) => { return !string.IsNullOrEmpty(v) && v.StartsWith("№") ? true : false; }),
+                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Name") ? true : false; }),
+                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Value") ? true : false; }),
+                };
+            }
+
+            //Return table cells to fill the found table
+            public override Cell[][] GetCells()
+            {
+                return new Cell[][] {
+                    new Cell[] {
+                        new Cell("Text 0 column", Header[0].Column ),
+                        new Cell("Text 1 column", Header[1].Column ),
+                        new Cell("Text 2 column", Header[2].Column ),
+                    },
+                };
+            }
+        }
+    }
+}
+----
+
+# Get
+[source,C#]
+----
+using MSOfficeManager.OpenXml;
+using MSOfficeManager.Templates;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Console
+{
+    public static class Example
+    {
+        public static void GetData()
+        {
+            object[][] items = WordManager.GetTable(@"C:\File.docx", new Table[] { new Table() });
+        }
+
+
+        public class Table : TemplateTable
+        {
+            public Table()
+            {
+                StartRow = 2;
+                Header = new HeaderCell[] {
+                    new HeaderCell(false, (v) => { return !string.IsNullOrEmpty(v) && v.StartsWith("№") ? true : false; }),
+                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Name") ? true : false; }),
+                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Value") ? true : false; }),
+                };
+            }
+
+            //Here you can convert string cell array to object you want
+            public override object ToItem(string[] row)
+            {
+                if (row == null) return null;
+                return new string[3]
+                {
+                    GetValueByHeader(row, 0), //or row[Header[0].Column],
+                    GetValueByHeader(row, 1),
+                    GetValueByHeader(row, 2),
+                };
+            }
+        }
+    }
+}
+----
