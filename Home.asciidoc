@@ -29,7 +29,7 @@ image::https://static.wixstatic.com/media/b1e73a_ab53da86d2ff4ebda50d46fd32d0bdd
 
 ### Result
 
-image::https://static.wixstatic.com/media/b1e73a_50ef072435d34c9c8cad08ed51017165~mv2.png[Result]
+image::https://static.wixstatic.com/media/b1e73a_92763af640b54f1d8eb7107b92aefdf9~mv2.png[Result]
 
 ### Code
 [source,C#]
@@ -87,6 +87,11 @@ namespace Console
             public override Cell[][] GetCells()
             {
                 return new Cell[][] {
+                    new Cell[] {
+                        new Cell("Text 0 column", Header[0].Column ),
+                        new Cell("Text 1 column", Header[1].Column ),
+                        new Cell("Text 2 column", Header[2].Column ),
+                    },
                     new Cell[] {
                         new Cell("Text 0 column", Header[0].Column ),
                         new Cell("Text 1 column", Header[1].Column ),
