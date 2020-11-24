@@ -8,7 +8,7 @@ You have a lot of templates and you would not want to write monotonous code ever
 
 # Functional
 
-* Search for tables or shapes by template and fill them or get data
+* Search for tables or shapes by template and fill (add rows to table or set text for shape) them or get data
 * An attempt to implement process control of an application when the user is working in parallel with other documents
 * Convert to PDF using API
 * Simplified creation tables in document
