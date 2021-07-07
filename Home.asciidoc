@@ -55,10 +55,10 @@ namespace Console
                 TextShapes = new TemplateTextShape[] {
                     //The first argument is the text that will be assigned to the Shape content if Shape identified by a function
                     //The second argument is a function that is passed the text of the Shape, and you return a true value if you need to fill this Shape.
-                    new TemplateTextShape(DateTime.Now.ToString("MM.yy"), (v) => { return v == "date" ? true : false; }),
+                    new TemplateTextShape(DateTime.Now.ToString("MM.yy"), (v) => v == "date"),
                     //Or last argument is a function that is passed the text of the Shape Name, and you return a true value if you need to fill this Shape.
                     //You can also use both functions
-                    new TemplateTextShape(DateTime.Now.ToString("MM.yy"), null, (v) => { return v == "date" ? true : false; }),
+                    new TemplateTextShape(DateTime.Now.ToString("MM.yy"), null, (v) => v == "date"),
                 },
             };
             WordManager.FillByTemplate(@"C:\File.docx", td);
@@ -77,9 +77,9 @@ namespace Console
                     //The first argument is true if the column must be present
                     //The second argument is a function that is passed the column header text and you return a true value if it need you to identify.
                     //The table is considered found if all required columns were identified by your functions
-                    new HeaderCell(false, (v) => { return !string.IsNullOrEmpty(v) && v.StartsWith("№") ? true : false; }),
-                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Name") ? true : false; }),
-                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Value") ? true : false; }),
+                    new HeaderCell(false, (v) => !string.IsNullOrEmpty(v) && v.StartsWith("№")),
+                    new HeaderCell(true, (v) => !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Name")),
+                    new HeaderCell(true, (v) => !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Value")),
                 };
             }
 
@@ -134,9 +134,9 @@ namespace Console
             {
                 StartRow = 2;
                 Header = new HeaderCell[] {
-                    new HeaderCell(false, (v) => { return !string.IsNullOrEmpty(v) && v.StartsWith("№") ? true : false; }),
-                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Name") ? true : false; }),
-                    new HeaderCell(true, (v) => { return !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Value") ? true : false; }),
+                    new HeaderCell(false, (v) => !string.IsNullOrEmpty(v) && v.StartsWith("№")),
+                    new HeaderCell(true, (v) => !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Name")),
+                    new HeaderCell(true, (v) => !string.IsNullOrEmpty(v) && v.ToLower().StartsWith("Value")),
                 };
             }
 
